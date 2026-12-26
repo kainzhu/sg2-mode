@@ -1,0 +1,2159 @@
+{
+  "roster": "D:\\SPACE-LIFE\\家庭收藏\\下学记\\自制三国群英传2Mod\\设计\\武将.csv",
+  "base": "PAK 解包原始 TIMES1～5（非 003 探针）",
+  "magic_source": "D:\\Games\\SG2\\MAGIC.INI",
+  "magic_count": 118,
+  "wise_count": 67,
+  "count": 460,
+  "new_count": 60,
+  "appearance": "新增人物按 POS 出场，出场时 Status=野",
+  "hp_formula": "round_half_up(STR*0.75+22), clamp 25..99",
+  "mp_formula": "round_half_up(INT*0.55+3), clamp 10..60",
+  "files": [
+    {
+      "file": "TIMES1.INI",
+      "bytes": 238009,
+      "sha256": "4E585F9F1D38BC5B842E7D8C97DA66394027C8DE145F3AB9D37144825BC1FD4A",
+      "crlf": 17743,
+      "trailing_spaces": 1968,
+      "new_people": [
+        {
+          "sequence": 401,
+          "name": "郭淮",
+          "city": "",
+          "status": "未",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 402,
+          "name": "王昶",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 403,
+          "name": "張既",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 404,
+          "name": "楊阜",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 405,
+          "name": "高柔",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 406,
+          "name": "崔琰",
+          "city": "鄴",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 407,
+          "name": "徐邈",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 408,
+          "name": "曹宇",
+          "city": "",
+          "status": "未",
+          "template": "曹操"
+        },
+        {
+          "sequence": 409,
+          "name": "夏侯儒",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 410,
+          "name": "石苞",
+          "city": "",
+          "status": "未",
+          "template": "張遼"
+        },
+        {
+          "sequence": 411,
+          "name": "羊祜",
+          "city": "",
+          "status": "未",
+          "template": "司馬懿"
+        },
+        {
+          "sequence": 412,
+          "name": "陳到",
+          "city": "",
+          "status": "未",
+          "template": "張遼"
+        },
+        {
+          "sequence": 413,
+          "name": "霍戈",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 414,
+          "name": "閻宇",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 415,
+          "name": "廖立",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 416,
+          "name": "費詩",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 417,
+          "name": "關統",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 418,
+          "name": "張南",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 419,
+          "name": "黃皓",
+          "city": "",
+          "status": "未",
+          "template": "貂蟬"
+        },
+        {
+          "sequence": 420,
+          "name": "呂岱",
+          "city": "會稽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 421,
+          "name": "賀齊",
+          "city": "",
+          "status": "未",
+          "template": "張遼"
+        },
+        {
+          "sequence": 422,
+          "name": "留贊",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 423,
+          "name": "留略",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 424,
+          "name": "唐咨",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 425,
+          "name": "朱據",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 426,
+          "name": "吾彥",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 427,
+          "name": "張悌",
+          "city": "",
+          "status": "未",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 428,
+          "name": "陶濬",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 429,
+          "name": "滕胤",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 430,
+          "name": "濮陽興",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 431,
+          "name": "孫休",
+          "city": "",
+          "status": "未",
+          "template": "曹操"
+        },
+        {
+          "sequence": 432,
+          "name": "鮑信",
+          "city": "濮陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 433,
+          "name": "王匡",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 434,
+          "name": "張楊",
+          "city": "壺關",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 435,
+          "name": "劉勳",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 436,
+          "name": "陳珪",
+          "city": "徐州",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 437,
+          "name": "孔秀",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 438,
+          "name": "韓福",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 439,
+          "name": "孟坦",
+          "city": "洛陽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 440,
+          "name": "王植",
+          "city": "弘農",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 441,
+          "name": "秦琪",
+          "city": "濮陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 442,
+          "name": "俞涉",
+          "city": "弘農",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 443,
+          "name": "方悅",
+          "city": "洛陽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 444,
+          "name": "蹋頓",
+          "city": "襄平",
+          "status": "野",
+          "template": "呂布"
+        },
+        {
+          "sequence": 445,
+          "name": "樓班",
+          "city": "襄平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 446,
+          "name": "速僕丸",
+          "city": "北平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 447,
+          "name": "丘力居",
+          "city": "襄平",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 448,
+          "name": "步度根",
+          "city": "代縣",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 449,
+          "name": "拓跋力微",
+          "city": "代縣",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 450,
+          "name": "北宮伯玉",
+          "city": "西涼",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 451,
+          "name": "邊章",
+          "city": "西涼",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 452,
+          "name": "于扶羅",
+          "city": "晉陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 453,
+          "name": "蔡琰",
+          "city": "陳留",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 454,
+          "name": "甄宓",
+          "city": "",
+          "status": "未",
+          "template": "大喬"
+        },
+        {
+          "sequence": 455,
+          "name": "嵇康",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 456,
+          "name": "阮籍",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 457,
+          "name": "管寧",
+          "city": "北海",
+          "status": "野",
+          "template": "華佗"
+        },
+        {
+          "sequence": 458,
+          "name": "邴原",
+          "city": "北海",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 459,
+          "name": "王元姬",
+          "city": "",
+          "status": "未",
+          "template": "大喬"
+        },
+        {
+          "sequence": 460,
+          "name": "馬元義",
+          "city": "宛",
+          "status": "野",
+          "template": "丁奉"
+        }
+      ]
+    },
+    {
+      "file": "TIMES2.INI",
+      "bytes": 239617,
+      "sha256": "CF87C394C2B2CD92E60D0C5357E90BC7C14303CC27AD59B5A9D93501AD96D391",
+      "crlf": 17763,
+      "trailing_spaces": 1974,
+      "new_people": [
+        {
+          "sequence": 401,
+          "name": "郭淮",
+          "city": "安定",
+          "status": "野",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 402,
+          "name": "王昶",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 403,
+          "name": "張既",
+          "city": "長安",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 404,
+          "name": "楊阜",
+          "city": "天水",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 405,
+          "name": "高柔",
+          "city": "鄴",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 406,
+          "name": "崔琰",
+          "city": "鄴",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 407,
+          "name": "徐邈",
+          "city": "長安",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 408,
+          "name": "曹宇",
+          "city": "",
+          "status": "未",
+          "template": "曹操"
+        },
+        {
+          "sequence": 409,
+          "name": "夏侯儒",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 410,
+          "name": "石苞",
+          "city": "",
+          "status": "未",
+          "template": "張遼"
+        },
+        {
+          "sequence": 411,
+          "name": "羊祜",
+          "city": "",
+          "status": "未",
+          "template": "司馬懿"
+        },
+        {
+          "sequence": 412,
+          "name": "陳到",
+          "city": "",
+          "status": "未",
+          "template": "張遼"
+        },
+        {
+          "sequence": 413,
+          "name": "霍戈",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 414,
+          "name": "閻宇",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 415,
+          "name": "廖立",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 416,
+          "name": "費詩",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 417,
+          "name": "關統",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 418,
+          "name": "張南",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 419,
+          "name": "黃皓",
+          "city": "",
+          "status": "未",
+          "template": "貂蟬"
+        },
+        {
+          "sequence": 420,
+          "name": "呂岱",
+          "city": "會稽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 421,
+          "name": "賀齊",
+          "city": "會稽",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 422,
+          "name": "留贊",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 423,
+          "name": "留略",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 424,
+          "name": "唐咨",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 425,
+          "name": "朱據",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 426,
+          "name": "吾彥",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 427,
+          "name": "張悌",
+          "city": "",
+          "status": "未",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 428,
+          "name": "陶濬",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 429,
+          "name": "滕胤",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 430,
+          "name": "濮陽興",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 431,
+          "name": "孫休",
+          "city": "",
+          "status": "未",
+          "template": "曹操"
+        },
+        {
+          "sequence": 432,
+          "name": "鮑信",
+          "city": "濮陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 433,
+          "name": "王匡",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 434,
+          "name": "張楊",
+          "city": "壺關",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 435,
+          "name": "劉勳",
+          "city": "廬江",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 436,
+          "name": "陳珪",
+          "city": "徐州",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 437,
+          "name": "孔秀",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 438,
+          "name": "韓福",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 439,
+          "name": "孟坦",
+          "city": "洛陽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 440,
+          "name": "王植",
+          "city": "弘農",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 441,
+          "name": "秦琪",
+          "city": "濮陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 442,
+          "name": "俞涉",
+          "city": "弘農",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 443,
+          "name": "方悅",
+          "city": "洛陽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 444,
+          "name": "蹋頓",
+          "city": "襄平",
+          "status": "野",
+          "template": "呂布"
+        },
+        {
+          "sequence": 445,
+          "name": "樓班",
+          "city": "襄平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 446,
+          "name": "速僕丸",
+          "city": "北平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 447,
+          "name": "丘力居",
+          "city": "襄平",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 448,
+          "name": "步度根",
+          "city": "代縣",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 449,
+          "name": "拓跋力微",
+          "city": "代縣",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 450,
+          "name": "北宮伯玉",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 451,
+          "name": "邊章",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 452,
+          "name": "于扶羅",
+          "city": "晉陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 453,
+          "name": "蔡琰",
+          "city": "晉陽",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 454,
+          "name": "甄宓",
+          "city": "鄴",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 455,
+          "name": "嵇康",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 456,
+          "name": "阮籍",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 457,
+          "name": "管寧",
+          "city": "襄平",
+          "status": "野",
+          "template": "華佗"
+        },
+        {
+          "sequence": 458,
+          "name": "邴原",
+          "city": "北海",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 459,
+          "name": "王元姬",
+          "city": "",
+          "status": "未",
+          "template": "大喬"
+        },
+        {
+          "sequence": 460,
+          "name": "馬元義",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        }
+      ]
+    },
+    {
+      "file": "TIMES3.INI",
+      "bytes": 240283,
+      "sha256": "012AD1B33A14FFD5A6B612C353C1B340D73205D38923C85BFDE1D55EF252C04D",
+      "crlf": 17713,
+      "trailing_spaces": 1955,
+      "new_people": [
+        {
+          "sequence": 401,
+          "name": "郭淮",
+          "city": "安定",
+          "status": "野",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 402,
+          "name": "王昶",
+          "city": "宛",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 403,
+          "name": "張既",
+          "city": "長安",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 404,
+          "name": "楊阜",
+          "city": "天水",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 405,
+          "name": "高柔",
+          "city": "鄴",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 406,
+          "name": "崔琰",
+          "city": "鄴",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 407,
+          "name": "徐邈",
+          "city": "長安",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 408,
+          "name": "曹宇",
+          "city": "",
+          "status": "未",
+          "template": "曹操"
+        },
+        {
+          "sequence": 409,
+          "name": "夏侯儒",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 410,
+          "name": "石苞",
+          "city": "",
+          "status": "未",
+          "template": "張遼"
+        },
+        {
+          "sequence": 411,
+          "name": "羊祜",
+          "city": "",
+          "status": "未",
+          "template": "司馬懿"
+        },
+        {
+          "sequence": 412,
+          "name": "陳到",
+          "city": "新野",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 413,
+          "name": "霍戈",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 414,
+          "name": "閻宇",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 415,
+          "name": "廖立",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 416,
+          "name": "費詩",
+          "city": "成都",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 417,
+          "name": "關統",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 418,
+          "name": "張南",
+          "city": "江州",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 419,
+          "name": "黃皓",
+          "city": "",
+          "status": "未",
+          "template": "貂蟬"
+        },
+        {
+          "sequence": 420,
+          "name": "呂岱",
+          "city": "會稽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 421,
+          "name": "賀齊",
+          "city": "會稽",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 422,
+          "name": "留贊",
+          "city": "會稽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 423,
+          "name": "留略",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 424,
+          "name": "唐咨",
+          "city": "壽春",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 425,
+          "name": "朱據",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 426,
+          "name": "吾彥",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 427,
+          "name": "張悌",
+          "city": "",
+          "status": "未",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 428,
+          "name": "陶濬",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 429,
+          "name": "滕胤",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 430,
+          "name": "濮陽興",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 431,
+          "name": "孫休",
+          "city": "",
+          "status": "未",
+          "template": "曹操"
+        },
+        {
+          "sequence": 432,
+          "name": "鮑信",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 433,
+          "name": "王匡",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 434,
+          "name": "張楊",
+          "city": "壺關",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 435,
+          "name": "劉勳",
+          "city": "廬江",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 436,
+          "name": "陳珪",
+          "city": "徐州",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 437,
+          "name": "孔秀",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 438,
+          "name": "韓福",
+          "city": "洛陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 439,
+          "name": "孟坦",
+          "city": "洛陽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 440,
+          "name": "王植",
+          "city": "弘農",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 441,
+          "name": "秦琪",
+          "city": "濮陽",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 442,
+          "name": "俞涉",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 443,
+          "name": "方悅",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 444,
+          "name": "蹋頓",
+          "city": "襄平",
+          "status": "野",
+          "template": "呂布"
+        },
+        {
+          "sequence": 445,
+          "name": "樓班",
+          "city": "襄平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 446,
+          "name": "速僕丸",
+          "city": "北平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 447,
+          "name": "丘力居",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 448,
+          "name": "步度根",
+          "city": "代縣",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 449,
+          "name": "拓跋力微",
+          "city": "代縣",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 450,
+          "name": "北宮伯玉",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 451,
+          "name": "邊章",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 452,
+          "name": "于扶羅",
+          "city": "晉陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 453,
+          "name": "蔡琰",
+          "city": "晉陽",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 454,
+          "name": "甄宓",
+          "city": "鄴",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 455,
+          "name": "嵇康",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 456,
+          "name": "阮籍",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 457,
+          "name": "管寧",
+          "city": "襄平",
+          "status": "野",
+          "template": "華佗"
+        },
+        {
+          "sequence": 458,
+          "name": "邴原",
+          "city": "北海",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 459,
+          "name": "王元姬",
+          "city": "",
+          "status": "未",
+          "template": "大喬"
+        },
+        {
+          "sequence": 460,
+          "name": "馬元義",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        }
+      ]
+    },
+    {
+      "file": "TIMES4.INI",
+      "bytes": 242551,
+      "sha256": "4693580B3ABB3905B0793F25E1B75D706D8C5DFBC749936B23A2B55CB24151A4",
+      "crlf": 17713,
+      "trailing_spaces": 2140,
+      "new_people": [
+        {
+          "sequence": 401,
+          "name": "郭淮",
+          "city": "天水",
+          "status": "野",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 402,
+          "name": "王昶",
+          "city": "宛",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 403,
+          "name": "張既",
+          "city": "長安",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 404,
+          "name": "楊阜",
+          "city": "安定",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 405,
+          "name": "高柔",
+          "city": "許昌",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 406,
+          "name": "崔琰",
+          "city": "鄴",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 407,
+          "name": "徐邈",
+          "city": "安定",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 408,
+          "name": "曹宇",
+          "city": "鄴",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 409,
+          "name": "夏侯儒",
+          "city": "宛",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 410,
+          "name": "石苞",
+          "city": "許昌",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 411,
+          "name": "羊祜",
+          "city": "",
+          "status": "未",
+          "template": "司馬懿"
+        },
+        {
+          "sequence": 412,
+          "name": "陳到",
+          "city": "江夏",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 413,
+          "name": "霍戈",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 414,
+          "name": "閻宇",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 415,
+          "name": "廖立",
+          "city": "武陵",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 416,
+          "name": "費詩",
+          "city": "成都",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 417,
+          "name": "關統",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 418,
+          "name": "張南",
+          "city": "江州",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 419,
+          "name": "黃皓",
+          "city": "",
+          "status": "未",
+          "template": "貂蟬"
+        },
+        {
+          "sequence": 420,
+          "name": "呂岱",
+          "city": "建業",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 421,
+          "name": "賀齊",
+          "city": "會稽",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 422,
+          "name": "留贊",
+          "city": "鄱陽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 423,
+          "name": "留略",
+          "city": "廬陵",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 424,
+          "name": "唐咨",
+          "city": "壽春",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 425,
+          "name": "朱據",
+          "city": "吳",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 426,
+          "name": "吾彥",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 427,
+          "name": "張悌",
+          "city": "",
+          "status": "未",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 428,
+          "name": "陶濬",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 429,
+          "name": "滕胤",
+          "city": "建業",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 430,
+          "name": "濮陽興",
+          "city": "會稽",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 431,
+          "name": "孫休",
+          "city": "",
+          "status": "未",
+          "template": "曹操"
+        },
+        {
+          "sequence": 432,
+          "name": "鮑信",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 433,
+          "name": "王匡",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 434,
+          "name": "張楊",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 435,
+          "name": "劉勳",
+          "city": "廬江",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 436,
+          "name": "陳珪",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 437,
+          "name": "孔秀",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 438,
+          "name": "韓福",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 439,
+          "name": "孟坦",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 440,
+          "name": "王植",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 441,
+          "name": "秦琪",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 442,
+          "name": "俞涉",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 443,
+          "name": "方悅",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 444,
+          "name": "蹋頓",
+          "city": "襄平",
+          "status": "野",
+          "template": "呂布"
+        },
+        {
+          "sequence": 445,
+          "name": "樓班",
+          "city": "襄平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 446,
+          "name": "速僕丸",
+          "city": "北平",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 447,
+          "name": "丘力居",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 448,
+          "name": "步度根",
+          "city": "代縣",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 449,
+          "name": "拓跋力微",
+          "city": "代縣",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 450,
+          "name": "北宮伯玉",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 451,
+          "name": "邊章",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 452,
+          "name": "于扶羅",
+          "city": "晉陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 453,
+          "name": "蔡琰",
+          "city": "鄴",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 454,
+          "name": "甄宓",
+          "city": "鄴",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 455,
+          "name": "嵇康",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 456,
+          "name": "阮籍",
+          "city": "",
+          "status": "未",
+          "template": "左慈"
+        },
+        {
+          "sequence": 457,
+          "name": "管寧",
+          "city": "襄平",
+          "status": "野",
+          "template": "華佗"
+        },
+        {
+          "sequence": 458,
+          "name": "邴原",
+          "city": "北海",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 459,
+          "name": "王元姬",
+          "city": "",
+          "status": "未",
+          "template": "大喬"
+        },
+        {
+          "sequence": 460,
+          "name": "馬元義",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        }
+      ]
+    },
+    {
+      "file": "TIMES5.INI",
+      "bytes": 243667,
+      "sha256": "77367ACC6013404AA48FD869CE5DCF53FC42E8DEB16B8A3A074FB9CF89E81650",
+      "crlf": 17698,
+      "trailing_spaces": 1949,
+      "new_people": [
+        {
+          "sequence": 401,
+          "name": "郭淮",
+          "city": "天水",
+          "status": "野",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 402,
+          "name": "王昶",
+          "city": "洛陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 403,
+          "name": "張既",
+          "city": "長安",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 404,
+          "name": "楊阜",
+          "city": "安定",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 405,
+          "name": "高柔",
+          "city": "許昌",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 406,
+          "name": "崔琰",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 407,
+          "name": "徐邈",
+          "city": "安定",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 408,
+          "name": "曹宇",
+          "city": "洛陽",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 409,
+          "name": "夏侯儒",
+          "city": "宛",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 410,
+          "name": "石苞",
+          "city": "洛陽",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 411,
+          "name": "羊祜",
+          "city": "襄陽",
+          "status": "野",
+          "template": "司馬懿"
+        },
+        {
+          "sequence": 412,
+          "name": "陳到",
+          "city": "永安",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 413,
+          "name": "霍戈",
+          "city": "建寧",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 414,
+          "name": "閻宇",
+          "city": "永安",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 415,
+          "name": "廖立",
+          "city": "成都",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 416,
+          "name": "費詩",
+          "city": "成都",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 417,
+          "name": "關統",
+          "city": "成都",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 418,
+          "name": "張南",
+          "city": "江州",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 419,
+          "name": "黃皓",
+          "city": "成都",
+          "status": "野",
+          "template": "貂蟬"
+        },
+        {
+          "sequence": 420,
+          "name": "呂岱",
+          "city": "建業",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 421,
+          "name": "賀齊",
+          "city": "會稽",
+          "status": "野",
+          "template": "張遼"
+        },
+        {
+          "sequence": 422,
+          "name": "留贊",
+          "city": "鄱陽",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 423,
+          "name": "留略",
+          "city": "廬陵",
+          "status": "野",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 424,
+          "name": "唐咨",
+          "city": "壽春",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 425,
+          "name": "朱據",
+          "city": "吳",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 426,
+          "name": "吾彥",
+          "city": "建平",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 427,
+          "name": "張悌",
+          "city": "建業",
+          "status": "野",
+          "template": "周瑜"
+        },
+        {
+          "sequence": 428,
+          "name": "陶濬",
+          "city": "鄱陽",
+          "status": "野",
+          "template": "于禁"
+        },
+        {
+          "sequence": 429,
+          "name": "滕胤",
+          "city": "建業",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 430,
+          "name": "濮陽興",
+          "city": "會稽",
+          "status": "野",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 431,
+          "name": "孫休",
+          "city": "吳",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 432,
+          "name": "鮑信",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 433,
+          "name": "王匡",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 434,
+          "name": "張楊",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 435,
+          "name": "劉勳",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 436,
+          "name": "陳珪",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 437,
+          "name": "孔秀",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 438,
+          "name": "韓福",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 439,
+          "name": "孟坦",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 440,
+          "name": "王植",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 441,
+          "name": "秦琪",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 442,
+          "name": "俞涉",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 443,
+          "name": "方悅",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 444,
+          "name": "蹋頓",
+          "city": "",
+          "status": "未",
+          "template": "呂布"
+        },
+        {
+          "sequence": 445,
+          "name": "樓班",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 446,
+          "name": "速僕丸",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        },
+        {
+          "sequence": 447,
+          "name": "丘力居",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 448,
+          "name": "步度根",
+          "city": "代縣",
+          "status": "野",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 449,
+          "name": "拓跋力微",
+          "city": "代縣",
+          "status": "野",
+          "template": "曹操"
+        },
+        {
+          "sequence": 450,
+          "name": "北宮伯玉",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 451,
+          "name": "邊章",
+          "city": "",
+          "status": "未",
+          "template": "太史慈"
+        },
+        {
+          "sequence": 452,
+          "name": "于扶羅",
+          "city": "",
+          "status": "未",
+          "template": "于禁"
+        },
+        {
+          "sequence": 453,
+          "name": "蔡琰",
+          "city": "鄴",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 454,
+          "name": "甄宓",
+          "city": "鄴",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 455,
+          "name": "嵇康",
+          "city": "譙",
+          "status": "野",
+          "template": "左慈"
+        },
+        {
+          "sequence": 456,
+          "name": "阮籍",
+          "city": "陳留",
+          "status": "野",
+          "template": "左慈"
+        },
+        {
+          "sequence": 457,
+          "name": "管寧",
+          "city": "襄平",
+          "status": "野",
+          "template": "華佗"
+        },
+        {
+          "sequence": 458,
+          "name": "邴原",
+          "city": "",
+          "status": "未",
+          "template": "荀彧"
+        },
+        {
+          "sequence": 459,
+          "name": "王元姬",
+          "city": "洛陽",
+          "status": "野",
+          "template": "大喬"
+        },
+        {
+          "sequence": 460,
+          "name": "馬元義",
+          "city": "",
+          "status": "未",
+          "template": "丁奉"
+        }
+      ]
+    }
+  ]
+}

@@ -168,7 +168,7 @@ if __name__ == "__main__":
     elif a.cmd == "decode":
         img, hd = decode(a.src, a.order)
         img.save(a.dst)
-        print("%s -> %s  透明像素 %d  %s" % (a.src, a.dst, hd["transparent_px"],
+        print("%s -> %s  色键像素 %d  %s" % (a.src, a.dst, hd["key_px"],
               "%dx%d" % (hd["w"], hd["h"])))
     elif a.cmd == "encode":
         n = encode(a.src, a.dst, a.order)

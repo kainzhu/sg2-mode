@@ -1,0 +1,286 @@
+# -*- coding: utf-8 -*-
+"""从 设计/武将.csv 生成五份正式 TIMES 文件。
+
+输入是 PAK 解出的五份原始文件，不叠加 003 探针；因此输出自动洗白
+測試甲、測試一～五。新增人物统一为在野，POS 控制五时代出场。
+
+默认只写 设计/生成，不碰游戏目录；显式传 --deploy 才部署。
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import shutil
+from datetime import datetime
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+BASE_DIR = ROOT / "侦察" / "解包"
+DEFAULT_OUT = HERE / "生成"
+ROSTER = HERE / "武将.csv"
+MAGIC = ROOT / "侦察" / "解包" / "MAGIC.INI"
+GAME_MAGIC = Path(r"D:\Games\SG2\MAGIC.INI")
+EXPECTED_SEQ = list(range(401, 461))
+ENCODING = "big5"
+
+
+def read_big5(path: Path) -> str:
+    return path.read_bytes().decode(ENCODING)
+
+
+def encode_checked(text: str, label: str) -> bytes:
+    try:
+        raw = text.encode(ENCODING, errors="strict")
+    except UnicodeEncodeError as exc:
+        raise ValueError(f"{label}: 存在 Big5 无法编码的字符：{exc}") from exc
+    if raw.decode(ENCODING) != text:
+        raise ValueError(f"{label}: Big5 往返校验失败")
+    if text.count("\n") != text.count("\r\n") or "\r" in text.replace("\r\n", ""):
+        raise ValueError(f"{label}: 行尾不是纯 CRLF，拒绝写出")
+    return raw
+
+
+def general_match(text: str, name: str) -> re.Match[str]:
+    pattern = (
+        r"(?s)\[GENERAL\]\r\n(SEQUENCE=\d+\r\nNAME="
+        + re.escape(name)
+        + r"\r\n.*?)(?=\r\n\[GENERAL\])"
+    )
+    match = re.search(pattern, text)
+    if not match:
+        raise ValueError(f"找不到武将模板：{name}")
+    return match
+
+
+def replace_field(block: str, key: str, value: str | int) -> str:
+    pattern = rf"(?m)^{re.escape(key)}=[^\r\n]*"
+    if len(re.findall(pattern, block)) != 1:
+        raise ValueError(f"模板字段 {key} 数量不是 1")
+    return re.sub(pattern, lambda _: f"{key}={value}", block)
+
+
+def section_ids(magic_text: str, section: str) -> set[int]:
+    return {
+        int(value)
+        for value in re.findall(
+            rf"(?ms)^\[{section}\]\s*?SEQUENCE\s*=\s*(\d+)", magic_text
+        )
+    }
+
+
+def city_names(text: str) -> set[str]:
+    return set(re.findall(r"(?ms)^\[CITY\d+\]\r\nNAME=([^\r\n]+)", text))
+
+
+def load_roster(path: Path, original_text: str) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    required = {
+        "SEQUENCE", "NAME", "FACE", "STR", "INT",
+        "POS1", "POS2", "POS3", "POS4", "POS5", "TEMPLATE", "GROUP",
+    }
+    if set(rows[0]) != required:
+        raise ValueError(f"CSV 字段不符：{set(rows[0])}")
+    if len(rows) != 60:
+        raise ValueError(f"名单必须为 60 人，实际 {len(rows)}")
+
+    sequences = [int(row["SEQUENCE"]) for row in rows]
+    names = [row["NAME"] for row in rows]
+    if sorted(sequences) != EXPECTED_SEQ or len(set(sequences)) != 60:
+        raise ValueError("SEQUENCE 必须恰好覆盖 401～460 且不重复")
+    if len(set(names)) != 60:
+        raise ValueError("NAME 存在重复")
+    if "測試" in "".join(names):
+        raise ValueError("正式名单不能含測試名")
+
+    original_names = set(re.findall(r"(?ms)^SEQUENCE=\d+\r\nNAME=([^\r\n]+)", original_text))
+    duplicate = sorted(set(names) & original_names)
+    if duplicate:
+        raise ValueError(f"与原版 400 人重名：{duplicate}")
+
+    valid_cities = city_names(original_text)
+    for index, row in enumerate(rows):
+        seq = int(row["SEQUENCE"])
+        if row["FACE"] != rf"FACE\FACE{seq:03d}":
+            raise ValueError(f"{row['NAME']}: FACE 必须与编号一致")
+        for key in ("STR", "INT"):
+            value = int(row[key])
+            if not 0 <= value <= 100:
+                raise ValueError(f"{row['NAME']}: {key} 超出 0～100")
+        for era in range(5):
+            pos = row[f"POS{era + 1}"]
+            if pos != "未" and pos not in valid_cities:
+                raise ValueError(f"{row['NAME']}: POS{era + 1} 不是有效城池：{pos}")
+        general_match(original_text, row["TEMPLATE"])
+        # 在生成前逐字验证，避免到写文件阶段才发现生僻字。
+        encode_checked(row["NAME"], f"{row['NAME']} 姓名")
+    return rows
+
+
+def derived_hp(str_value: int) -> int:
+    return max(25, min(99, int(str_value * 0.75 + 22 + 0.5)))
+
+
+def derived_mp(int_value: int) -> int:
+    return max(10, min(60, int(int_value * 0.55 + 3 + 0.5)))
+
+
+def make_block(template: str, row: dict[str, str], era: int) -> str:
+    seq = int(row["SEQUENCE"])
+    pos_values = [row[f"POS{index}"] for index in range(1, 6)]
+    current = pos_values[era - 1]
+    block = template
+    overrides = {
+        "SEQUENCE": f"{seq:03d}",
+        "NAME": row["NAME"],
+        "FACE": row["FACE"],
+        "STR": int(row["STR"]),
+        "INT": int(row["INT"]),
+        "BaseHP": derived_hp(int(row["STR"])),
+        "BaseMP": derived_mp(int(row["INT"])),
+        "POS": " ".join(pos_values),
+        "CITY": "" if current == "未" else current,
+        "Status": "未" if current == "未" else "野",
+        "LoyalKing": "",
+        "BLOOD": "",
+    }
+    for key, value in overrides.items():
+        block = replace_field(block, key, value)
+    return block.rstrip("\r\n")
+
+
+def trailing_spaces(text: str) -> str:
+    match = re.search(r"[ \t]+$", text)
+    return match.group(0) if match else ""
+
+
+def build_one(
+    base_text: str,
+    roster: list[dict[str, str]],
+    era: int,
+    magic_ids: set[int],
+    wise_ids: set[int],
+) -> tuple[str, list[dict[str, object]]]:
+    anchor = general_match(base_text, "于禁")
+    if "測試" in anchor.group(0):
+        raise ValueError("原始底座含測試名，不能用于正式生成")
+
+    additions = []
+    report = []
+    for row in roster:
+        template_match = general_match(base_text, row["TEMPLATE"])
+        block = make_block(template_match.group(1), row, era)
+        for skill_id in re.findall(r"(?m)^SKILL=(\d+),", block):
+            if int(skill_id) not in magic_ids:
+                raise ValueError(f"{row['NAME']}: 非法武将技 {skill_id}")
+        for wise_id in re.findall(r"(?m)^WISESKILL=(\d+),", block):
+            if int(wise_id) not in wise_ids:
+                raise ValueError(f"{row['NAME']}: 非法军师技 {wise_id}")
+        additions.append("\r\n[GENERAL]\r\n" + block)
+        report.append({
+            "sequence": int(row["SEQUENCE"]),
+            "name": row["NAME"],
+            "city": "" if row[f"POS{era}"] == "未" else row[f"POS{era}"],
+            "status": "未" if row[f"POS{era}"] == "未" else "野",
+            "template": row["TEMPLATE"],
+        })
+
+    result = base_text[:anchor.end()] + "".join(additions) + base_text[anchor.end():]
+    old_padding = trailing_spaces(base_text)
+    if trailing_spaces(result) != old_padding:
+        raise ValueError("末尾空格填充发生变化")
+
+    sequences = [int(v) for v in re.findall(r"(?m)^SEQUENCE=(\d+)\r?$", result)]
+    if len(sequences) != 460 or len(set(sequences)) != 460:
+        raise ValueError(f"输出编号数量异常：{len(sequences)}")
+    if not EXPECTED_SEQ == sorted(set(sequences) & set(EXPECTED_SEQ)):
+        raise ValueError("输出未完整包含 401～460")
+    if "NAME=測試" in result:
+        raise ValueError("输出仍含測試人物")
+    return result, report
+
+
+def sha256(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest().upper()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--roster", type=Path, default=ROSTER)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--magic", type=Path, default=GAME_MAGIC if GAME_MAGIC.exists() else MAGIC)
+    parser.add_argument("--deploy", type=Path, help="显式指定游戏目录才部署")
+    args = parser.parse_args()
+
+    magic_text = read_big5(args.magic)
+    magic_ids = section_ids(magic_text, "MAGIC")
+    wise_ids = section_ids(magic_text, "WISE")
+    if len(magic_ids) not in (110, 118) or len(wise_ids) != 67:
+        raise ValueError(f"技能配置数量异常：MAGIC={len(magic_ids)} WISE={len(wise_ids)}")
+
+    base_texts = {era: read_big5(BASE_DIR / f"TIMES{era}.INI") for era in range(1, 6)}
+    roster = load_roster(args.roster, base_texts[1])
+    args.output.mkdir(parents=True, exist_ok=True)
+
+    manifest: dict[str, object] = {
+        "roster": str(args.roster),
+        "base": "PAK 解包原始 TIMES1～5（非 003 探针）",
+        "magic_source": str(args.magic),
+        "magic_count": len(magic_ids),
+        "wise_count": len(wise_ids),
+        "count": 460,
+        "new_count": 60,
+        "appearance": "新增人物按 POS 出场，出场时 Status=野",
+        "hp_formula": "round_half_up(STR*0.75+22), clamp 25..99",
+        "mp_formula": "round_half_up(INT*0.55+3), clamp 10..60",
+        "files": [],
+    }
+    all_sequence_sets = []
+    for era in range(1, 6):
+        text, people = build_one(base_texts[era], roster, era, magic_ids, wise_ids)
+        raw = encode_checked(text, f"TIMES{era}.INI")
+        destination = args.output / f"TIMES{era}.INI"
+        destination.write_bytes(raw)
+        sequences = {int(v) for v in re.findall(r"(?m)^SEQUENCE=(\d+)\r?$", text)}
+        all_sequence_sets.append(sequences)
+        manifest["files"].append({
+            "file": destination.name,
+            "bytes": len(raw),
+            "sha256": sha256(raw),
+            "crlf": text.count("\r\n"),
+            "trailing_spaces": len(trailing_spaces(text)),
+            "new_people": people,
+        })
+
+    if any(item != all_sequence_sets[0] for item in all_sequence_sets[1:]):
+        raise ValueError("五时代 SEQUENCE 集合不一致")
+
+    # 清单最后写；任何时代失败都不会留下“成功”清单。
+    manifest_path = args.output / "生成清单.json"
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"已生成五份正式 TIMES：{args.output}")
+    for item in manifest["files"]:
+        print(f"  {item['file']}: {item['bytes']} B  SHA256 {item['sha256'][:16]}…")
+    print("校验：460 编号、五时代集合一致、Big5、CRLF、末尾填充、技能编号均通过")
+
+    if args.deploy:
+        backup = ROOT / "_回收" / ("v2.1_" + datetime.now().strftime("%Y%m%d_%H%M%S"))
+        backup.mkdir(parents=True, exist_ok=False)
+        args.deploy.mkdir(parents=True, exist_ok=True)
+        for era in range(1, 6):
+            source = args.output / f"TIMES{era}.INI"
+            target = args.deploy / source.name
+            if target.exists():
+                shutil.copy2(target, backup / target.name)
+            shutil.copy2(source, target)
+            if sha256(target.read_bytes()) != sha256(source.read_bytes()):
+                raise IOError(f"部署后哈希不一致：{target}")
+        print(f"已部署到 {args.deploy}；原文件备份在 {backup}")
+
+
+if __name__ == "__main__":
+    main()
