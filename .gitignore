@@ -21,3 +21,7 @@ _回收/
 # 探针实验用的改版 INI：同样属于原版数据衍生物，只留本地
 # 生成脚本与说明文档入库，任何一卷 .INI 都不入库
 探针/*.INI
+
+# 反汇编依赖（capstone 装在项目内隔离目录，属第三方二进制，不入库）
+# 需要时用：python -m pip install --target 侦察/py_lib capstone
+侦察/py_lib/
