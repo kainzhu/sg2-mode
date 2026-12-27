@@ -1,0 +1,3 @@
+0x4091a0 add byte ptr [ecx - 0x18], dl
+0x4091a3 stosd dword ptr es:[edi], eax
+0x4091a4 cmc 
