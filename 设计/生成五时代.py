@@ -222,14 +222,40 @@ def trailing_spaces(text: str) -> str:
 # 原版只填了 60 段，这里补满第 61～64 号。坐标须落在陆地且与既有 60 城不重叠（已按 CHINAMAP 逐点核过）。
 EXTRA_CITIES = [
     {"no": 61, "name": "酒泉", "pos": (150, 60), "pop": 62000, "def": 208, "money": 1820,
-     "rate": 2, "kings": ["董卓", "馬騰", "馬騰", "馬騰", "徹里吉"], "links": ["西涼"]},
+     "rate": 2, "kings": ["董卓", "馬騰", "馬騰", "馬騰", "徹里吉"]},
     {"no": 62, "name": "上郡", "pos": (440, 175), "pop": 78000, "def": 236, "money": 2240,
-     "rate": 3, "kings": ["董卓", "董卓", "馬騰", "馬騰", "曹操"], "links": ["安定", "晉陽"]},
+     "rate": 3, "kings": ["董卓", "董卓", "馬騰", "馬騰", "曹操"]},
     {"no": 63, "name": "交趾", "pos": (300, 900), "pop": 88000, "def": 176, "money": 2640,
-     "rate": 3, "kings": ["劉焉", "劉表", "劉璋", "孟獲", "孟獲"], "links": ["建寧", "雲南"]},
+     "rate": 3, "kings": ["劉焉", "劉表", "劉璋", "孟獲", "孟獲"]},
     {"no": 64, "name": "蒼梧", "pos": (560, 900), "pop": 96000, "def": 188, "money": 2810,
-     "rate": 3, "kings": ["劉焉", "劉表", "劉表", "劉備", "孫權"], "links": ["零陵", "桂陽"]},
+     "rate": 3, "kings": ["劉焉", "劉表", "劉表", "劉備", "孫權"]},
 ]
+
+# 新路网：13 条（用户 2026-12-27 指定）。两端可以是新城↔原版城，也可以是原版城↔原版城。
+# 原版已有的同名道路会自动跳过，不重复生成。
+EXTRA_PATHS = [
+    ("酒泉", "西涼"), ("酒泉", "上郡"),
+    ("上郡", "晉陽"), ("上郡", "弘農"),
+    ("交趾", "建寧"), ("交趾", "零陵"), ("交趾", "蒼梧"),
+    ("蒼梧", "零陵"), ("蒼梧", "廬陵"), ("蒼梧", "夷州"),
+    ("襄平", "北海"),
+    ("汝南", "長板"),
+    ("上庸", "梓潼"),
+]
+
+
+def city_pos(text: str, name: str) -> tuple[int, int]:
+    m = re.search(rf"(?m)^\[CITY\d+\]\r\nNAME={re.escape(name)}\r\n[\s\S]*?^POS=(\d+) (\d+)", text)
+    if not m:
+        raise ValueError(f"找不到城池 {name} 的 POS")
+    return int(m.group(1)), int(m.group(2))
+
+
+def existing_path_pairs(text: str) -> set[frozenset]:
+    pairs = set()
+    for m in re.finditer(r"(?m)^\[PATH\d+\]\r\nStart=([^\r\n]+)\r\nEnd=([^\r\n]+)", text):
+        pairs.add(frozenset((m.group(1), m.group(2))))
+    return pairs
 
 
 def add_extra_cities(text: str, era: int) -> str:
@@ -270,20 +296,21 @@ def add_extra_cities(text: str, era: int) -> str:
     # PATH：接着现有最大编号往后排，插在最后一个 PATH 之后、[GENERAL] 之前
     paths = list(re.finditer(r"(?m)^\[PATH(\d+)\]", text))
     next_id = max(int(m.group(1)) for m in paths) + 1
+    pairs_now = existing_path_pairs(text)
     path_blocks = []
-    for item in EXTRA_CITIES:
-        for target in item["links"]:
-            if target not in existing_cities:
-                raise ValueError(f"TIMES{era}: 连线目标 {target} 不是原版城名")
-            tx = re.search(rf"\[CITY\d+\]\r\nNAME={re.escape(target)}\r\n[\s\S]*?POS=(\d+) (\d+)", text)
-            mx = (item["pos"][0] + int(tx.group(1))) // 2
-            my = (item["pos"][1] + int(tx.group(2))) // 2
-            path_blocks.append(
-                f"[PATH{next_id:03d}]\r\nStart={item['name']}\r\nEnd={target}\r\n"
-                f"Length={int(((item['pos'][0]-int(tx.group(1)))**2 + (item['pos'][1]-int(tx.group(2)))**2) ** 0.5)}\r\n"
-                f"Point={mx},{my}\r\n"
-            )
-            next_id += 1
+    for a, b in EXTRA_PATHS:
+        key = frozenset((a, b))
+        if key in pairs_now:
+            continue                       # 原版已有这条路（或不区分方向重复），跳过
+        pairs_now.add(key)
+        x1, y1 = city_pos(text, a)
+        x2, y2 = city_pos(text, b)
+        length = int(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5)
+        path_blocks.append(
+            f"[PATH{next_id:03d}]\r\nStart={a}\r\nEnd={b}\r\n"
+            f"Length={length}\r\nPoint={(x1 + x2) // 2},{(y1 + y2) // 2}\r\n"
+        )
+        next_id += 1
 
     last_path = list(re.finditer(r"(?m)^\[PATH\d+\]", text))[-1]
     following = re.search(r"\r\n\[", text[last_path.end():])

@@ -12,9 +12,9 @@
   "files": [
     {
       "file": "TIMES1.INI",
-      "bytes": 239019,
-      "sha256": "A7DB29BD1CD939E1E1FD17F9D0320A37CCC9525DDFD54A560BF931A5402CCE76",
-      "crlf": 17828,
+      "bytes": 239379,
+      "sha256": "8416164D41D5D8D72A4BE5B860548B735FC5974B954A84FB6F13560679388F35",
+      "crlf": 17858,
       "trailing_spaces": 1968,
       "new_people": [
         {
@@ -441,9 +441,9 @@
     },
     {
       "file": "TIMES2.INI",
-      "bytes": 240629,
-      "sha256": "587654854ED8DBFB304252502A953CEBA6F85C0BBFAC8704A2FE7DC46CC026AC",
-      "crlf": 17848,
+      "bytes": 240989,
+      "sha256": "2E8DDACD6C2FE6729A18951901EBD5A0540AAA7A5DECFCE62E00975A49FC1A26",
+      "crlf": 17878,
       "trailing_spaces": 1974,
       "new_people": [
         {
@@ -870,9 +870,9 @@
     },
     {
       "file": "TIMES3.INI",
-      "bytes": 241295,
-      "sha256": "0F6791FB220A20F0995D9C5DF9382C7DC8AE51647AA52900EA5DA6F49AA79242",
-      "crlf": 17798,
+      "bytes": 241655,
+      "sha256": "AA58A5ACFE81EBDF2A267F711688769E7B8E2EF9D10B76F8E2BE39222126032E",
+      "crlf": 17828,
       "trailing_spaces": 1955,
       "new_people": [
         {
@@ -1299,9 +1299,9 @@
     },
     {
       "file": "TIMES4.INI",
-      "bytes": 243565,
-      "sha256": "4E512628D77D84996ECD817C811A0B67B392D86CC5A77809677CD2D5D9EC0D79",
-      "crlf": 17798,
+      "bytes": 243925,
+      "sha256": "57D5C1BE5A0065EC47BEEB2C9ED4A3101598A5E5D08B99A2D5B864294A31F4BD",
+      "crlf": 17828,
       "trailing_spaces": 2140,
       "new_people": [
         {
@@ -1728,9 +1728,9 @@
     },
     {
       "file": "TIMES5.INI",
-      "bytes": 244683,
-      "sha256": "7041E58D4C3F503E6830B069830AE60DB8E64127086C3E956E79978E4504FA66",
-      "crlf": 17783,
+      "bytes": 245043,
+      "sha256": "F85BAFD1535FC3271943437DDCE8E2FD94583C888AC1651D68E280AA68B8CFD6",
+      "crlf": 17813,
       "trailing_spaces": 1949,
       "new_people": [
         {
