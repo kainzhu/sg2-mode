@@ -7,13 +7,13 @@
   "count": 460,
   "new_count": 60,
   "appearance": "新增人物按 POS 出场，出场时 Status=野",
-  "hp_formula": "round_half_up(STR*0.75+22), clamp 25..99",
-  "mp_formula": "round_half_up(INT*0.55+3), clamp 10..60",
+  "hp_formula": "原版分位映射: 取 STR 在原版 STR 分布的分位 → 原版 HP 同分位值",
+  "mp_formula": "原版分位映射: 取 INT 在原版 INT 分布的分位 → 原版 MP 同分位值",
   "files": [
     {
       "file": "TIMES1.INI",
-      "bytes": 238009,
-      "sha256": "4E585F9F1D38BC5B842E7D8C97DA66394027C8DE145F3AB9D37144825BC1FD4A",
+      "bytes": 238017,
+      "sha256": "6C370912B2BE32943DAB598FAD049C7BEBE799A681D4913862878B09772A2FD9",
       "crlf": 17743,
       "trailing_spaces": 1968,
       "new_people": [
@@ -279,14 +279,14 @@
         {
           "sequence": 438,
           "name": "韓福",
-          "city": "洛陽",
+          "city": "官渡",
           "status": "野",
           "template": "丁奉"
         },
         {
           "sequence": 439,
           "name": "孟坦",
-          "city": "洛陽",
+          "city": "官渡",
           "status": "野",
           "template": "太史慈"
         },
@@ -314,7 +314,7 @@
         {
           "sequence": 443,
           "name": "方悅",
-          "city": "洛陽",
+          "city": "壺關",
           "status": "野",
           "template": "太史慈"
         },
@@ -342,7 +342,7 @@
         {
           "sequence": 447,
           "name": "丘力居",
-          "city": "襄平",
+          "city": "易京",
           "status": "野",
           "template": "太史慈"
         },
@@ -441,8 +441,8 @@
     },
     {
       "file": "TIMES2.INI",
-      "bytes": 239617,
-      "sha256": "CF87C394C2B2CD92E60D0C5357E90BC7C14303CC27AD59B5A9D93501AD96D391",
+      "bytes": 239627,
+      "sha256": "1488637042EA943D7B7BACACF6DBC24338BFACDE5D5E3FEFD513F440081E54D4",
       "crlf": 17763,
       "trailing_spaces": 1974,
       "new_people": [
@@ -477,7 +477,7 @@
         {
           "sequence": 405,
           "name": "高柔",
-          "city": "鄴",
+          "city": "許昌",
           "status": "野",
           "template": "荀彧"
         },
@@ -708,14 +708,14 @@
         {
           "sequence": 438,
           "name": "韓福",
-          "city": "洛陽",
+          "city": "官渡",
           "status": "野",
           "template": "丁奉"
         },
         {
           "sequence": 439,
           "name": "孟坦",
-          "city": "洛陽",
+          "city": "官渡",
           "status": "野",
           "template": "太史慈"
         },
@@ -743,7 +743,7 @@
         {
           "sequence": 443,
           "name": "方悅",
-          "city": "洛陽",
+          "city": "壺關",
           "status": "野",
           "template": "太史慈"
         },
@@ -757,7 +757,7 @@
         {
           "sequence": 445,
           "name": "樓班",
-          "city": "襄平",
+          "city": "北平",
           "status": "野",
           "template": "丁奉"
         },
@@ -771,7 +771,7 @@
         {
           "sequence": 447,
           "name": "丘力居",
-          "city": "襄平",
+          "city": "易京",
           "status": "野",
           "template": "太史慈"
         },
@@ -870,8 +870,8 @@
     },
     {
       "file": "TIMES3.INI",
-      "bytes": 240283,
-      "sha256": "012AD1B33A14FFD5A6B612C353C1B340D73205D38923C85BFDE1D55EF252C04D",
+      "bytes": 240293,
+      "sha256": "3328F11910B28A2F3E6E97C27915AB6CA55F2977AD27679453A1ECAF18E59DB0",
       "crlf": 17713,
       "trailing_spaces": 1955,
       "new_people": [
@@ -906,7 +906,7 @@
         {
           "sequence": 405,
           "name": "高柔",
-          "city": "鄴",
+          "city": "許昌",
           "status": "野",
           "template": "荀彧"
         },
@@ -1011,7 +1011,7 @@
         {
           "sequence": 420,
           "name": "呂岱",
-          "city": "會稽",
+          "city": "鄱陽",
           "status": "野",
           "template": "于禁"
         },
@@ -1137,7 +1137,7 @@
         {
           "sequence": 438,
           "name": "韓福",
-          "city": "洛陽",
+          "city": "官渡",
           "status": "野",
           "template": "丁奉"
         },
@@ -1270,7 +1270,7 @@
         {
           "sequence": 457,
           "name": "管寧",
-          "city": "襄平",
+          "city": "易京",
           "status": "野",
           "template": "華佗"
         },
@@ -1299,8 +1299,8 @@
     },
     {
       "file": "TIMES4.INI",
-      "bytes": 242551,
-      "sha256": "4693580B3ABB3905B0793F25E1B75D706D8C5DFBC749936B23A2B55CB24151A4",
+      "bytes": 242563,
+      "sha256": "49A49A15AA135D8C87910EBA7E4A931FAC9C4F363548D154E138D7FE2410FF3F",
       "crlf": 17713,
       "trailing_spaces": 2140,
       "new_people": [
@@ -1356,7 +1356,7 @@
         {
           "sequence": 408,
           "name": "曹宇",
-          "city": "鄴",
+          "city": "許昌",
           "status": "野",
           "template": "曹操"
         },
@@ -1370,7 +1370,7 @@
         {
           "sequence": 410,
           "name": "石苞",
-          "city": "許昌",
+          "city": "長安",
           "status": "野",
           "template": "張遼"
         },
@@ -1671,7 +1671,7 @@
         {
           "sequence": 453,
           "name": "蔡琰",
-          "city": "鄴",
+          "city": "陳留",
           "status": "野",
           "template": "大喬"
         },
@@ -1699,7 +1699,7 @@
         {
           "sequence": 457,
           "name": "管寧",
-          "city": "襄平",
+          "city": "易京",
           "status": "野",
           "template": "華佗"
         },
@@ -1728,8 +1728,8 @@
     },
     {
       "file": "TIMES5.INI",
-      "bytes": 243667,
-      "sha256": "77367ACC6013404AA48FD869CE5DCF53FC42E8DEB16B8A3A074FB9CF89E81650",
+      "bytes": 243675,
+      "sha256": "AD7CA0031F53E38507F431F6EE438D3E94F02B880C4C808978527E4B5C2635E0",
       "crlf": 17698,
       "trailing_spaces": 1949,
       "new_people": [
@@ -1785,7 +1785,7 @@
         {
           "sequence": 408,
           "name": "曹宇",
-          "city": "洛陽",
+          "city": "許昌",
           "status": "野",
           "template": "曹操"
         },
@@ -1799,7 +1799,7 @@
         {
           "sequence": 410,
           "name": "石苞",
-          "city": "洛陽",
+          "city": "長安",
           "status": "野",
           "template": "張遼"
         },
@@ -1834,7 +1834,7 @@
         {
           "sequence": 415,
           "name": "廖立",
-          "city": "成都",
+          "city": "武陵",
           "status": "野",
           "template": "荀彧"
         },
@@ -1848,7 +1848,7 @@
         {
           "sequence": 417,
           "name": "關統",
-          "city": "成都",
+          "city": "江州",
           "status": "野",
           "template": "太史慈"
         },
@@ -1869,7 +1869,7 @@
         {
           "sequence": 420,
           "name": "呂岱",
-          "city": "建業",
+          "city": "廬陵",
           "status": "野",
           "template": "于禁"
         },

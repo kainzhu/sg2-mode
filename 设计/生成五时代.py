@@ -121,27 +121,86 @@ def load_roster(path: Path, original_text: str) -> list[dict[str, str]]:
     return rows
 
 
-def derived_hp(str_value: int) -> int:
+def derived_hp(str_value: int, band: tuple[int, int] | None = None,
+               ref: list[int] | None = None, ref_sum: list[int] | None = None) -> int:
+    """HP 推导。默认沿用旧线性公式；给了 band/ref 时改用“原版分位映射”：
+    取该 STR 在原版 STR 分布中的分位，再取原版 HP 分布同分位的值（clamp 进 band）。"""
+    if band and ref and ref_sum:
+        p = share_below(ref_sum, str_value)
+        v = quantile(ref, p) if ref_sum else 0
+        return int(max(band[0], min(band[1], round(v))))
     return max(25, min(99, int(str_value * 0.75 + 22 + 0.5)))
 
 
-def derived_mp(int_value: int) -> int:
+def derived_mp(int_value: int, band: tuple[int, int] | None = None,
+               ref: list[int] | None = None, ref_sum: list[int] | None = None) -> int:
+    if band and ref and ref_sum:
+        p = share_below(ref_sum, int_value)
+        v = quantile(ref, p)
+        return int(max(band[0], min(band[1], round(v))))
     return max(10, min(60, int(int_value * 0.55 + 3 + 0.5)))
 
 
-def make_block(template: str, row: dict[str, str], era: int) -> str:
+def share_below(sorted_vals: list[int], v: float) -> float:
+    """v 在 sorted_vals 中的分位（0..1，用中位秩）"""
+    lo = sum(1 for x in sorted_vals if x < v)
+    eq = sum(1 for x in sorted_vals if x == v)
+    return (lo + eq / 2) / len(sorted_vals)
+
+
+def quantile(sorted_vals: list[int], p: float) -> float:
+    k = (len(sorted_vals) - 1) * max(0.0, min(1.0, p))
+    lo = int(k)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    return sorted_vals[lo] + (sorted_vals[hi] - sorted_vals[lo]) * (k - lo)
+
+
+def original_bands(base_text: str) -> dict:
+    """从原版 TIMES1 里取 400 人的 STR/INT/BaseHP/BaseMP 分布，供分位映射用"""
+    blocks = re.split(r"(?m)^\[GENERAL\]\r?$", base_text)[1:]
+    rec = []
+    for block in blocks:
+        m = re.search(r"(?m)^SEQUENCE=(\d+)", block)
+        if not m or not (1 <= int(m.group(1)) <= 400):
+            continue
+        f = {}
+        for key in ("STR", "INT", "BaseHP", "BaseMP"):
+            mm = re.search(rf"(?m)^{key}=(-?\d+)", block)
+            if not mm:
+                break
+            f[key] = int(mm.group(1))
+        if len(f) == 4:
+            rec.append(f)
+    if len(rec) < 300:
+        raise ValueError(f"原版样本不足：{len(rec)}")
+    return {
+        "str": sorted(r["STR"] for r in rec),
+        "int": sorted(r["INT"] for r in rec),
+        "hp": sorted(r["BaseHP"] for r in rec),
+        "mp": sorted(r["BaseMP"] for r in rec),
+    }
+
+
+
+def make_block(template: str, row: dict[str, str], era: int, bands: dict | None = None) -> str:
     seq = int(row["SEQUENCE"])
     pos_values = [row[f"POS{index}"] for index in range(1, 6)]
     current = pos_values[era - 1]
     block = template
+    if bands:
+        hp = derived_hp(int(row["STR"]), (bands["hp"][0], bands["hp"][-1]), bands["hp"], bands["str"])
+        mp = derived_mp(int(row["INT"]), (bands["mp"][0], bands["mp"][-1]), bands["mp"], bands["int"])
+    else:
+        hp = derived_hp(int(row["STR"]))
+        mp = derived_mp(int(row["INT"]))
     overrides = {
         "SEQUENCE": f"{seq:03d}",
         "NAME": row["NAME"],
         "FACE": row["FACE"],
         "STR": int(row["STR"]),
         "INT": int(row["INT"]),
-        "BaseHP": derived_hp(int(row["STR"])),
-        "BaseMP": derived_mp(int(row["INT"])),
+        "BaseHP": hp,
+        "BaseMP": mp,
         "POS": " ".join(pos_values),
         "CITY": "" if current == "未" else current,
         "Status": "未" if current == "未" else "野",
@@ -164,6 +223,7 @@ def build_one(
     era: int,
     magic_ids: set[int],
     wise_ids: set[int],
+    bands: dict | None = None,
 ) -> tuple[str, list[dict[str, object]]]:
     anchor = general_match(base_text, "于禁")
     if "測試" in anchor.group(0):
@@ -173,7 +233,7 @@ def build_one(
     report = []
     for row in roster:
         template_match = general_match(base_text, row["TEMPLATE"])
-        block = make_block(template_match.group(1), row, era)
+        block = make_block(template_match.group(1), row, era, bands)
         for skill_id in re.findall(r"(?m)^SKILL=(\d+),", block):
             if int(skill_id) not in magic_ids:
                 raise ValueError(f"{row['NAME']}: 非法武将技 {skill_id}")
@@ -214,6 +274,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--magic", type=Path, default=GAME_MAGIC if GAME_MAGIC.exists() else MAGIC)
     parser.add_argument("--deploy", type=Path, help="显式指定游戏目录才部署")
+    parser.add_argument("--legacy-hp", action="store_true",
+                        help="回退到旧线性 HP/MP 公式（默认用原版分位映射，见 设计\\数值分布校准.md）")
     args = parser.parse_args()
 
     magic_text = read_big5(args.magic)
@@ -224,6 +286,7 @@ def main() -> None:
 
     base_texts = {era: read_big5(BASE_DIR / f"TIMES{era}.INI") for era in range(1, 6)}
     roster = load_roster(args.roster, base_texts[1])
+    bands = None if args.legacy_hp else original_bands(base_texts[1])
     args.output.mkdir(parents=True, exist_ok=True)
 
     manifest: dict[str, object] = {
@@ -235,13 +298,15 @@ def main() -> None:
         "count": 460,
         "new_count": 60,
         "appearance": "新增人物按 POS 出场，出场时 Status=野",
-        "hp_formula": "round_half_up(STR*0.75+22), clamp 25..99",
-        "mp_formula": "round_half_up(INT*0.55+3), clamp 10..60",
+        "hp_formula": ("legacy: round_half_up(STR*0.75+22) clamp 25..99" if args.legacy_hp
+                       else "原版分位映射: 取 STR 在原版 STR 分布的分位 → 原版 HP 同分位值"),
+        "mp_formula": ("legacy: round_half_up(INT*0.55+3) clamp 10..60" if args.legacy_hp
+                       else "原版分位映射: 取 INT 在原版 INT 分布的分位 → 原版 MP 同分位值"),
         "files": [],
     }
     all_sequence_sets = []
     for era in range(1, 6):
-        text, people = build_one(base_texts[era], roster, era, magic_ids, wise_ids)
+        text, people = build_one(base_texts[era], roster, era, magic_ids, wise_ids, bands)
         raw = encode_checked(text, f"TIMES{era}.INI")
         destination = args.output / f"TIMES{era}.INI"
         destination.write_bytes(raw)
