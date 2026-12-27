@@ -217,6 +217,86 @@ def trailing_spaces(text: str) -> str:
     return match.group(0) if match else ""
 
 
+# ---------------------------------------------------------------- 城池扩容（C1）
+# 引擎侧容量是 64（侦察\城池容量.md：0x405339 cmp [ebp+8],0x40 与 0x430BDB 循环上限 0x40），
+# 原版只填了 60 段，这里补满第 61～64 号。坐标须落在陆地且与既有 60 城不重叠（已按 CHINAMAP 逐点核过）。
+EXTRA_CITIES = [
+    {"no": 61, "name": "酒泉", "pos": (150, 60), "pop": 62000, "def": 208, "money": 1820,
+     "rate": 2, "kings": ["董卓", "馬騰", "馬騰", "馬騰", "徹里吉"], "links": ["西涼"]},
+    {"no": 62, "name": "上郡", "pos": (440, 175), "pop": 78000, "def": 236, "money": 2240,
+     "rate": 3, "kings": ["董卓", "董卓", "馬騰", "馬騰", "曹操"], "links": ["安定", "晉陽"]},
+    {"no": 63, "name": "交趾", "pos": (300, 900), "pop": 88000, "def": 176, "money": 2640,
+     "rate": 3, "kings": ["劉焉", "劉表", "劉璋", "孟獲", "孟獲"], "links": ["建寧", "雲南"]},
+    {"no": 64, "name": "蒼梧", "pos": (560, 900), "pop": 96000, "def": 188, "money": 2810,
+     "rate": 3, "kings": ["劉焉", "劉表", "劉表", "劉備", "孫權"], "links": ["零陵", "桂陽"]},
+]
+
+
+def add_extra_cities(text: str, era: int) -> str:
+    """把第 61～64 城与配套 PATH 插进一份 TIMES。
+
+    插入位置有讲究（见 侦察\\PE_扩容上限.md 与 侦察\\城池容量.md）：
+      城段必须落在 CITY 序列内部（CITY60 之后、PATH001 之前），不能排到文件尾填充区之后；
+      PATH 段必须落在 PATH 序列内部（最后一条 PATH 之后、[GENERAL] 之前）。
+    """
+    king_names = set(re.findall(r"(?m)^\[KING\d+\]\r\nNAME=([^\r\n]+)", text))
+    existing_cities = re.findall(r"(?m)^\[CITY\d+\]\r\nNAME=([^\r\n]+)", text)
+    pos_seen = {tuple(map(int, m.groups())) for m in
+                re.finditer(r"(?m)^POS=(\d+) (\d+)\r?$", text)}
+
+    city_blocks = []
+    for item in EXTRA_CITIES:
+        if item["name"] in existing_cities:
+            raise ValueError(f"TIMES{era}: 城名 {item['name']} 与原版重复")
+        if item["pos"] in pos_seen:
+            raise ValueError(f"TIMES{era}: 坐标 {item['pos']} 与原版城池重叠")
+        pos_seen.add(item["pos"])
+        king = item["kings"][era - 1]
+        if king and king not in king_names:
+            king = ""          # 该时代没有这家势力 → 该城无主
+        x, y = item["pos"]
+        city_blocks.append(
+            f"[CITY{item['no']:02d}]\r\nNAME={item['name']}\r\nKING={king}\r\n"
+            f"MAJOR={king}\r\nWISE={king}\r\nPOPULATION={item['pop']}\r\n"
+            f"DEFENSE={item['def']}\r\nMONEY={item['money']}\r\n"
+            f"POS={x} {y}\r\nFLAGPOS={x} {y}\r\nRATE={item['rate']}\r\nFLAGS=4\r\n"
+        )
+
+    anchor = re.search(r"(?m)^\[PATH001\]", text)
+    if not anchor:
+        raise ValueError(f"TIMES{era}: 找不到 [PATH001]")
+    text = text[: anchor.start()] + "\r\n" + "".join(city_blocks) + text[anchor.start():]
+
+    # PATH：接着现有最大编号往后排，插在最后一个 PATH 之后、[GENERAL] 之前
+    paths = list(re.finditer(r"(?m)^\[PATH(\d+)\]", text))
+    next_id = max(int(m.group(1)) for m in paths) + 1
+    path_blocks = []
+    for item in EXTRA_CITIES:
+        for target in item["links"]:
+            if target not in existing_cities:
+                raise ValueError(f"TIMES{era}: 连线目标 {target} 不是原版城名")
+            tx = re.search(rf"\[CITY\d+\]\r\nNAME={re.escape(target)}\r\n[\s\S]*?POS=(\d+) (\d+)", text)
+            mx = (item["pos"][0] + int(tx.group(1))) // 2
+            my = (item["pos"][1] + int(tx.group(2))) // 2
+            path_blocks.append(
+                f"[PATH{next_id:03d}]\r\nStart={item['name']}\r\nEnd={target}\r\n"
+                f"Length={int(((item['pos'][0]-int(tx.group(1)))**2 + (item['pos'][1]-int(tx.group(2)))**2) ** 0.5)}\r\n"
+                f"Point={mx},{my}\r\n"
+            )
+            next_id += 1
+
+    last_path = list(re.finditer(r"(?m)^\[PATH\d+\]", text))[-1]
+    following = re.search(r"\r\n\[", text[last_path.end():])
+    insert_at = last_path.end() + following.start() + 2
+    text = text[:insert_at] + "\r\n" + "".join(path_blocks) + text[insert_at:]
+
+    cities_now = re.findall(r"(?m)^\[CITY(\d+)\]", text)
+    if len(cities_now) != 64:
+        raise ValueError(f"TIMES{era}: 城池段数为 {len(cities_now)}，不是 64")
+    return text
+
+
+
 def build_one(
     base_text: str,
     roster: list[dict[str, str]],
@@ -307,6 +387,7 @@ def main() -> None:
     all_sequence_sets = []
     for era in range(1, 6):
         text, people = build_one(base_texts[era], roster, era, magic_ids, wise_ids, bands)
+        text = add_extra_cities(text, era)
         raw = encode_checked(text, f"TIMES{era}.INI")
         destination = args.output / f"TIMES{era}.INI"
         destination.write_bytes(raw)
