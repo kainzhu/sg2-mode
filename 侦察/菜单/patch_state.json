@@ -1,0 +1,19 @@
+{
+  "time": "20261227_105433",
+  "exe": "D:\\Games\\SG2\\Sango2.exe",
+  "sha_before": "25ce7354a099805d18233aa91cf5968d58512cf2fdce548c9df842bc5d2ddb9d",
+  "size_before": 682496,
+  "sec_va": 5079040,
+  "sec_raw": 682496,
+  "hdr_off": 576,
+  "items_count_off": 546672,
+  "items_count_val": 6,
+  "items_ptr_off": 546676,
+  "items_ptr_val": 4748296,
+  "sizeofimage_off": 208,
+  "sizeofimage_val": 884736,
+  "nsec_off": 134,
+  "nsec_val": 5,
+  "handler_va": 5079808,
+  "label_va": 5080320
+}
